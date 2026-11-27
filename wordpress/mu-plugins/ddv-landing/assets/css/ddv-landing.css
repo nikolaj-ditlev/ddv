@@ -1476,6 +1476,27 @@ body .ddv-pullquote blockquote p:last-of-type:not(:only-of-type) {
  * ==================================================================== */
 .ddv-vedligehold-hero {
 	position: relative;
+	/* Den mørkegrønne baggrund fra Figma-rektanglet (5171:844, #3b5956) var
+	 * ikke sat på selve sektionen - uden den stod teksten direkte på
+	 * sidens lyse cremefarve i stedet for i en farvet boks. */
+	background-color: #3b5956;
+}
+.ddv-vedligehold-hero h1,
+.ddv-vedligehold-hero p {
+	color: #ffffff;
+}
+/* Samme topafstand som de øvrige heroer, af samme grund: første barn af
+ * en ".is-layout-constrained"-wrapper, og WordPress' egen
+ * nulstillingsregel for det tilfælde vinder ellers trods !important -
+ * se forklaring ved .ddv-hero-forside-wrap. Klassen gentaget 3x for
+ * garanteret at vinde. */
+.ddv-vedligehold-hero.ddv-vedligehold-hero.ddv-vedligehold-hero {
+	margin-top: 110px !important;
+}
+@media (max-width: 782px) {
+	.ddv-vedligehold-hero.ddv-vedligehold-hero.ddv-vedligehold-hero {
+		margin-top: 56px !important;
+	}
 }
 /* De 3 indholdssektioner (intro, uddrag, netværks-CTA) har hvid baggrund i
  * det reviderede Figma-design, i stedet for sidens almindelige cremefarve. */
