@@ -3,9 +3,7 @@
  * Vedligehold (bogen) – Introtekst + bogomslag. Teksten er hentet ordret fra
  * vedligehold.nu. Opdateret til at matche det reviderede Figma-design (node
  * 5171:842): hvid sektionsbaggrund, kun én knap, og det rigtige bogomslag i
- * stedet for et foto. Billedet (vedligehold-bog-forside.jpg) skal uploades
- * til wp-content/uploads af jer - eksportér den beskårne visning direkte fra
- * Figma-noden "DDV_banner2-1 1" (5171:994), se GUIDE.md.
+ * stedet for et foto. Billedet ligger på optimering.nu (ikke ddv.org).
  */
 return array(
 	'slug'       => 'vedligehold-bog-intro',
@@ -51,7 +49,7 @@ return array(
 <!-- wp:column {"verticalAlignment":"center","className":"ddv-vedligehold-cover-col"} -->
 <div class="wp-block-column is-vertically-aligned-center ddv-vedligehold-cover-col">
 <!-- wp:image {"className":"ddv-vedligehold-cover-image"} -->
-<figure class="wp-block-image ddv-vedligehold-cover-image"><img src="https://ddv.org/wp-content/uploads/2026/11/vedligehold-bog-forside.jpg" alt="Bogen Vedligehold - Asset Maintenance Management, 6. udgave"/></figure>
+<figure class="wp-block-image ddv-vedligehold-cover-image"><img src="https://optimering.nu/wp-content/uploads/2026/11/vedligehold-bogen.jpg" alt="Bogen Vedligehold - Asset Maintenance Management, 6. udgave"/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:column -->
