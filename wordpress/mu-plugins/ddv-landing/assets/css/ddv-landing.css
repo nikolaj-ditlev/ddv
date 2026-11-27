@@ -1331,6 +1331,25 @@ body .ddv-pullquote blockquote p:last-of-type:not(:only-of-type) {
  * forsøg viste sig at kunne kollidere med Ivory Search-pluginets egen
  * JS-animation. ==================================================== */
 
+/* --- Menuen er sat op som "højrejusteret" (items-justified-right), hvilket
+ * WordPress' egen kerne-CSS omsætter til align-items:flex-end på
+ * indholdslisten i mobilmenuen. Når et menupunkts tekst bliver bredere end
+ * skærmen (fx efter et punkt har fået et længere navn), bliver den derfor
+ * ikke ombrudt pænt, men klippet i VENSTRE side (højrejusteret indhold der
+ * er for bredt, vokser til venstre og løber uden for skærmen, hvor
+ * overflow-x:hidden klipper det af) - det var årsagen til at kun starten
+ * af hvert menupunkt manglede. Tvinger listen (og dens to søskende-
+ * selectorer, som kernen bruger samme CSS-variabel til) til at strække sig
+ * fuld bredde og være venstrejusteret i stedet, kun i mobilmenu-tilstanden. --- */
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content,
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container,
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-page-list {
+	align-items: stretch !important;
+}
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+	text-align: left !important;
+}
+
 /* --- Alle topniveau-punkter (Medlemskab, Netværk, DDV Arrangementer,
  * Faglig viden, DDV analysen m.fl.) i samme størrelse, med ca. 15%
  * mindre padding end den oprindelige 12px. --- */
