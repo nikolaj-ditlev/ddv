@@ -98,7 +98,8 @@
 .ddv-hero-forside-wrap.ddv-section,
 .ddv-kursuskatalog-hero-bg.ddv-section,
 .ddv-kursus-hero-bg.ddv-section,
-.ddv-indsigt-hero-bg.ddv-section {
+.ddv-indsigt-hero-bg.ddv-section,
+.ddv-vedligehold-hero.ddv-section {
 	position: relative;
 	padding-top: 50px !important;
 	padding-bottom: 50px !important;
@@ -114,7 +115,8 @@
 .ddv-hero-forside-wrap.ddv-section,
 .ddv-kursuskatalog-hero-bg.ddv-section,
 .ddv-kursus-hero-bg.ddv-section,
-.ddv-indsigt-hero-bg.ddv-section {
+.ddv-indsigt-hero-bg.ddv-section,
+.ddv-vedligehold-hero.ddv-section {
 	min-height: 500px;
 }
 .ddv-analysen-hero-bg.ddv-section,
@@ -1517,7 +1519,7 @@ body .ddv-pullquote blockquote p:last-of-type:not(:only-of-type) {
 	justify-content: center;
 }
 .ddv-vedligehold-cover-image {
-	max-width: 336px;
+	max-width: 440px;
 	margin: 0 auto;
 }
 .ddv-vedligehold-cover-image img {
@@ -1551,6 +1553,6 @@ body .ddv-pullquote blockquote p:last-of-type:not(:only-of-type) {
 		min-height: 280px;
 	}
 	.ddv-vedligehold-cover-image {
-		max-width: 220px;
+		max-width: 260px;
 	}
 }
