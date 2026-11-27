@@ -1346,6 +1346,16 @@ body .ddv-pullquote blockquote p:last-of-type:not(:only-of-type) {
 .wp-block-navigation__responsive-container.is-menu-open .wp-block-page-list {
 	align-items: stretch !important;
 }
+/* --- FUNDET VIA DEVTOOLS: en separat <style>-regel (uden for denne fil,
+ * formentlig Tilpasning → Ekstra CSS) sætter en FAST bredde på 400px på
+ * selve menupunkterne/containeren - bredere end mange telefonskærme, så
+ * indholdet stak uden for skærmen og blev klippet, uanset justerings-
+ * rettelsen ovenfor. Overskriver den faste bredde med 100% her. --- */
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation-item,
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation__container {
+	width: 100% !important;
+	max-width: 100% !important;
+}
 .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
 	text-align: left !important;
 }
