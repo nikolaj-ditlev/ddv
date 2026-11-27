@@ -2,16 +2,16 @@
 /**
  * Vedligehold (bogen) – "Læs uddrag af bogen": kapitelliste + foto.
  * Billedet (vedligehold-bog-preview.jpg) skal uploades til wp-content/uploads
- * af jer - se GUIDE.md. Sektionen har ankeret "uddrag", som hero-knappen
- * "Læs uddrag af bogen" hopper ned til.
+ * af jer - se GUIDE.md. Hvid sektionsbaggrund og petrol-knap, så den matcher
+ * det reviderede Figma-design (node 5171:842).
  */
 return array(
 	'slug'       => 'vedligehold-bog-uddrag',
 	'title'      => __( 'Vedligehold (bogen) – Uddrag/kapitelliste', 'ddv-landing' ),
 	'categories' => array( 'ddv-landing' ),
 	'content'    => <<<'HTML'
-<!-- wp:group {"align":"wide","className":"ddv-section","anchor":"uddrag"} -->
-<div class="wp-block-group alignwide ddv-section" id="uddrag">
+<!-- wp:group {"align":"wide","className":"ddv-section ddv-vedligehold-section","anchor":"uddrag"} -->
+<div class="wp-block-group alignwide ddv-section ddv-vedligehold-section" id="uddrag">
 
 <!-- wp:columns {"verticalAlignment":"center"} -->
 <div class="wp-block-columns are-vertically-aligned-center">
@@ -52,8 +52,8 @@ return array(
 
 <!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
 <div class="wp-block-buttons">
-<!-- wp:button {"backgroundColor":"ddv-red","textColor":"ddv-white","style":{"border":{"radius":"999px"}}} -->
-<div class="wp-block-button"><a class="wp-block-button__link has-ddv-white-color has-ddv-red-background-color has-text-color has-background wp-element-button" style="border-radius:999px" href="https://vedligehold.nu/">Køb bogen</a></div>
+<!-- wp:button {"backgroundColor":"ddv-dark-teal","textColor":"ddv-white","style":{"border":{"radius":"999px"}}} -->
+<div class="wp-block-button"><a class="wp-block-button__link has-ddv-white-color has-ddv-dark-teal-background-color has-text-color has-background wp-element-button" style="border-radius:999px" href="https://vedligehold.nu/">Køb bogen</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->

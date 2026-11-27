@@ -1477,54 +1477,42 @@ body .ddv-pullquote blockquote p:last-of-type:not(:only-of-type) {
 .ddv-vedligehold-hero {
 	position: relative;
 }
-/* Bogomslaget: letter "svæve"-skygge, så det ligner et fysisk bogomslag,
- * ligesom på vedligehold.nu. */
+/* De 3 indholdssektioner (intro, uddrag, netværks-CTA) har hvid baggrund i
+ * det reviderede Figma-design, i stedet for sidens almindelige cremefarve. */
+.ddv-vedligehold-section {
+	background-color: #ffffff;
+}
+.ddv-vedligehold-edition {
+	opacity: 0.85;
+	margin-top: 0.75rem;
+	margin-bottom: 1.5rem;
+}
+/* Bogomslaget (det rigtige, uploadede billede - ikke en pladsholder):
+ * centreret, begrænset bredde så det matcher Figmaets 336x558px. Ingen
+ * kunstig skygge tilføjet her, da selve billedet (bogmockuppet) allerede
+ * har sin egen indbyggede skygge/perspektiv. */
 .ddv-vedligehold-cover-col {
 	display: flex;
 	justify-content: center;
 }
 .ddv-vedligehold-cover-image {
-	max-width: 340px;
+	max-width: 336px;
 	margin: 0 auto;
 }
 .ddv-vedligehold-cover-image img {
 	display: block;
 	width: 100%;
 	height: auto;
-	box-shadow: 0 30px 60px rgba(36, 49, 44, 0.25);
 }
-/* Grå "marker"-highlight bag "VEDLIGEHOLD" i overskriften, som på
- * forsiden af selve bogen/vedligehold.nu. */
-.ddv-vedligehold-title-highlight {
-	background: #c9c9c9;
-	padding: 0 0.15em;
-	color: inherit;
-}
-.ddv-vedligehold-edition {
-	opacity: 0.7;
-	margin-top: 0.75rem;
-	margin-bottom: 1.5rem;
-}
-.ddv-vedligehold-hero-buttons {
-	flex-wrap: wrap;
-	gap: 1rem;
-}
-/* Foto-kolonnerne (skakbrikker-foto og side-preview): fylder kolonnens
+/* Foto-pladsholderen til "Læs uddrag af bogen"-sektionen: fylder kolonnens
  * fulde højde med et baggrundsbillede, samme hjørnefacon som resten af
- * sitets kort/heroer. Billedfilerne skal uploades af jer til
- * wp-content/uploads - se GUIDE.md for de forventede filnavne. */
-.ddv-vedligehold-pawns-col,
+ * sitets kort/heroer. Billedfilen skal uploades af jer til
+ * wp-content/uploads - se GUIDE.md for det forventede filnavn. */
 .ddv-vedligehold-preview-col {
 	min-height: 420px;
 	border-radius: var(--ddv-radius-card);
 	background-size: cover;
 	background-position: center;
-}
-.ddv-vedligehold-pawns-col {
-	background-color: #b7cfd7;
-	background-image: url('https://ddv.org/wp-content/uploads/2026/11/vedligehold-bog-skakbrikker.jpg');
-}
-.ddv-vedligehold-preview-col {
 	background-color: #e7e0cd;
 	background-image: url('https://ddv.org/wp-content/uploads/2026/11/vedligehold-bog-preview.jpg');
 }
@@ -1538,7 +1526,6 @@ body .ddv-pullquote blockquote p:last-of-type:not(:only-of-type) {
 	margin-bottom: 0.4em;
 }
 @media (max-width: 782px) {
-	.ddv-vedligehold-pawns-col,
 	.ddv-vedligehold-preview-col {
 		min-height: 280px;
 	}
