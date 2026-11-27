@@ -49,15 +49,16 @@
 	}
 }
 
-/* ---------- Hero-sektioner (alle 6: DDV Analysen, Barometer data-side, Barometer forside,
- * Kursuskatalog, Kursus-side, Indsigt): bredere end resten af sektionerne (1840px i stedet
- * for standardens 1440px). Overskriver kun disse specifikke heroer via deres egne
- * baggrunds-klasser, ikke .ddv-section.alignwide globalt. ---------- */
+/* ---------- Hero-sektioner (alle 7: DDV Analysen, Barometer data-side, Barometer forside,
+ * Kursuskatalog, Kursus-side, Indsigt, Vedligehold-bogen): bredere end resten af sektionerne
+ * (1840px i stedet for standardens 1440px). Overskriver kun disse specifikke heroer via
+ * deres egne baggrunds-klasser, ikke .ddv-section.alignwide globalt. ---------- */
 .ddv-analysen-hero-bg.alignwide,
 .ddv-barometer-hero-bg.alignwide,
 .ddv-kursuskatalog-hero-bg.alignwide,
 .ddv-kursus-hero-bg.alignwide,
-.ddv-indsigt-hero-bg.alignwide {
+.ddv-indsigt-hero-bg.alignwide,
+.ddv-vedligehold-hero.alignwide {
 	max-width: 1840px !important;
 }
 /* Barometer forside-heroen skal IKKE være bredere end sitets almindelige
