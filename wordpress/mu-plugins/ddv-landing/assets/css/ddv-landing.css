@@ -1540,14 +1540,15 @@ body .ddv-pullquote blockquote p:last-of-type:not(:only-of-type) {
 	background-color: #e7e0cd;
 	background-image: url('https://ddv.org/wp-content/uploads/2026/11/vedligehold-bog-preview.jpg');
 }
-/* Kapitellisten (18 punkter): lidt tættere linjeafstand end standard-
- * listen, så den ikke fylder unødigt meget i den smalle kolonne. */
-.ddv-vedligehold-chapter-list {
+/* Kapitel-accordionen (18 punkter, ".ddv-faq") sidder i en smal kolonne -
+ * lidt mindre luft end den normale brug af ".ddv-faq" (hvor den typisk
+ * fylder en hel, bred sektion). */
+.ddv-vedligehold-section .ddv-faq {
 	margin-top: 1rem;
 	margin-bottom: 2rem;
 }
-.ddv-vedligehold-chapter-list li {
-	margin-bottom: 0.4em;
+.ddv-vedligehold-section .ddv-faq .wp-block-details {
+	padding: 0.6rem 0;
 }
 @media (max-width: 782px) {
 	.ddv-vedligehold-preview-col {
