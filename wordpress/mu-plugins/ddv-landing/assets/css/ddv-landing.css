@@ -1488,65 +1488,6 @@ body .ddv-pullquote blockquote p:last-of-type:not(:only-of-type) {
 .ddv-vedligehold-hero p {
 	color: #ffffff;
 }
-/* --- Isbjerg-grafikken i heroens højre kolonne: hvidt kort, så det kan
- * ses tydeligt på den mørkegrønne baggrund. Egen farve-override for
- * teksten inde i kortet, da reglen ovenfor ellers gør al <p>-tekst i
- * heroen hvid, inklusiv kortets egen mørke eyebrow-tekst. --- */
-.ddv-vedligehold-hero-visual-col {
-	display: flex;
-	justify-content: center;
-}
-.ddv-vedligehold-iceberg-card {
-	background: #ffffff;
-	border-radius: var(--ddv-radius-card);
-	padding: 2rem;
-	max-width: 360px;
-	width: 100%;
-	box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-}
-.ddv-vedligehold-iceberg-card .ddv-card__eyebrow {
-	color: #3f5e5a !important;
-	margin-bottom: 1rem;
-}
-.ddv-vedligehold-iceberg-svg {
-	display: block;
-	width: 100%;
-	height: auto;
-}
-.ddv-vedligehold-iceberg-label {
-	font-family: var(--wp--preset--font-family--bai-jamjuree, "Bai Jamjuree", sans-serif);
-	font-weight: 700;
-	font-size: 15px;
-	letter-spacing: 0.04em;
-}
-.ddv-vedligehold-iceberg-label--dark {
-	fill: #243c39;
-}
-.ddv-vedligehold-iceberg-label--light {
-	fill: #ffffff;
-}
-.ddv-vedligehold-iceberg-captions {
-	display: flex;
-	justify-content: space-between;
-	gap: 1rem;
-	margin-top: 1rem;
-	font-size: 0.8rem;
-	color: #3f5e5a !important;
-	opacity: 0.8;
-}
-.ddv-vedligehold-iceberg-captions span {
-	flex: 1 1 0;
-}
-.ddv-vedligehold-iceberg-captions span:last-child {
-	text-align: right;
-}
-@media (max-width: 782px) {
-	.ddv-vedligehold-iceberg-card {
-		max-width: 280px;
-		padding: 1.5rem;
-		margin-top: 2rem;
-	}
-}
 /* Samme topafstand som de øvrige heroer, af samme grund: første barn af
  * en ".is-layout-constrained"-wrapper, og WordPress' egen
  * nulstillingsregel for det tilfælde vinder ellers trods !important -
