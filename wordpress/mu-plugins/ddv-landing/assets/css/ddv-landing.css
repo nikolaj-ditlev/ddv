@@ -1520,7 +1520,7 @@ body .ddv-pullquote blockquote p:last-of-type:not(:only-of-type) {
 	justify-content: center;
 }
 .ddv-vedligehold-cover-image {
-	max-width: 440px;
+	max-width: 100%;
 	margin: 0 auto;
 }
 .ddv-vedligehold-cover-image img {
@@ -1530,7 +1530,7 @@ body .ddv-pullquote blockquote p:last-of-type:not(:only-of-type) {
 }
 @media (max-width: 782px) {
 	.ddv-vedligehold-cover-image {
-		max-width: 260px;
+		max-width: 360px;
 	}
 }
 
