@@ -1528,33 +1528,143 @@ body .ddv-pullquote blockquote p:last-of-type:not(:only-of-type) {
 	width: 100%;
 	height: auto;
 }
-/* Foto-pladsholderen til "Læs uddrag af bogen"-sektionen: fylder kolonnens
- * fulde højde med et baggrundsbillede, samme hjørnefacon som resten af
- * sitets kort/heroer. Billedfilen skal uploades af jer til
- * wp-content/uploads - se GUIDE.md for det forventede filnavn. */
-.ddv-vedligehold-preview-col {
-	min-height: 420px;
-	border-radius: var(--ddv-radius-card);
-	background-size: cover;
-	background-position: center;
-	background-color: #e7e0cd;
-	background-image: url('https://ddv.org/wp-content/uploads/2026/11/vedligehold-bog-preview.jpg');
-}
-/* Kapitel-accordionen (18 punkter, ".ddv-faq") sidder i en smal kolonne -
- * lidt mindre luft end den normale brug af ".ddv-faq" (hvor den typisk
- * fylder en hel, bred sektion). */
-.ddv-vedligehold-section .ddv-faq {
-	margin-top: 1rem;
-	margin-bottom: 2rem;
-}
-.ddv-vedligehold-section .ddv-faq .wp-block-details {
-	padding: 0.6rem 0;
-}
 @media (max-width: 782px) {
-	.ddv-vedligehold-preview-col {
-		min-height: 280px;
-	}
 	.ddv-vedligehold-cover-image {
 		max-width: 260px;
+	}
+}
+
+/* --- "Læs uddrag af bogen": 18 kapitler som rene CSS-faner (radio/label,
+ * ingen JS). Nummererede cirkler i én linje (fremfor brede fane-titler,
+ * som ikke kan være i én linje med 18 stk.) - kapitlets fulde titel vises
+ * i stedet som overskrift inde i selve panelet. --- */
+.ddv-vedligehold-tabs input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+.ddv-vedligehold-tab-labels {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 2rem;
+	padding-bottom: 1.5rem;
+	border-bottom: 1px solid rgba(36, 49, 44, 0.15);
+}
+.ddv-vedligehold-tab-labels label {
+	cursor: pointer;
+	width: 36px;
+	height: 36px;
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	font-weight: 700;
+	font-size: 14px;
+	color: #3f5e5a;
+	background: rgba(63, 94, 90, 0.1);
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+.ddv-vedligehold-tab-labels label:hover {
+	background: rgba(63, 94, 90, 0.2);
+}
+.ddv-vedligehold-tab-panels .panel {
+	display: none;
+}
+/* 18 par af :checked-regler - én pr. kapitel, da CSS ikke har en generisk
+ * "match radio #N med panel #N"-mekanisme uden navngivne id'er. */
+#tab1:checked ~ .ddv-vedligehold-tab-labels label[for="tab1"],
+#tab2:checked ~ .ddv-vedligehold-tab-labels label[for="tab2"],
+#tab3:checked ~ .ddv-vedligehold-tab-labels label[for="tab3"],
+#tab4:checked ~ .ddv-vedligehold-tab-labels label[for="tab4"],
+#tab5:checked ~ .ddv-vedligehold-tab-labels label[for="tab5"],
+#tab6:checked ~ .ddv-vedligehold-tab-labels label[for="tab6"],
+#tab7:checked ~ .ddv-vedligehold-tab-labels label[for="tab7"],
+#tab8:checked ~ .ddv-vedligehold-tab-labels label[for="tab8"],
+#tab9:checked ~ .ddv-vedligehold-tab-labels label[for="tab9"],
+#tab10:checked ~ .ddv-vedligehold-tab-labels label[for="tab10"],
+#tab11:checked ~ .ddv-vedligehold-tab-labels label[for="tab11"],
+#tab12:checked ~ .ddv-vedligehold-tab-labels label[for="tab12"],
+#tab13:checked ~ .ddv-vedligehold-tab-labels label[for="tab13"],
+#tab14:checked ~ .ddv-vedligehold-tab-labels label[for="tab14"],
+#tab15:checked ~ .ddv-vedligehold-tab-labels label[for="tab15"],
+#tab16:checked ~ .ddv-vedligehold-tab-labels label[for="tab16"],
+#tab17:checked ~ .ddv-vedligehold-tab-labels label[for="tab17"],
+#tab18:checked ~ .ddv-vedligehold-tab-labels label[for="tab18"] {
+	background: #3f5e5a;
+	color: #ffffff;
+}
+#tab1:checked ~ .ddv-vedligehold-tab-panels #panel1,
+#tab2:checked ~ .ddv-vedligehold-tab-panels #panel2,
+#tab3:checked ~ .ddv-vedligehold-tab-panels #panel3,
+#tab4:checked ~ .ddv-vedligehold-tab-panels #panel4,
+#tab5:checked ~ .ddv-vedligehold-tab-panels #panel5,
+#tab6:checked ~ .ddv-vedligehold-tab-panels #panel6,
+#tab7:checked ~ .ddv-vedligehold-tab-panels #panel7,
+#tab8:checked ~ .ddv-vedligehold-tab-panels #panel8,
+#tab9:checked ~ .ddv-vedligehold-tab-panels #panel9,
+#tab10:checked ~ .ddv-vedligehold-tab-panels #panel10,
+#tab11:checked ~ .ddv-vedligehold-tab-panels #panel11,
+#tab12:checked ~ .ddv-vedligehold-tab-panels #panel12,
+#tab13:checked ~ .ddv-vedligehold-tab-panels #panel13,
+#tab14:checked ~ .ddv-vedligehold-tab-panels #panel14,
+#tab15:checked ~ .ddv-vedligehold-tab-panels #panel15,
+#tab16:checked ~ .ddv-vedligehold-tab-panels #panel16,
+#tab17:checked ~ .ddv-vedligehold-tab-panels #panel17,
+#tab18:checked ~ .ddv-vedligehold-tab-panels #panel18 {
+	display: block;
+}
+.ddv-vedligehold-tab-chapter {
+	display: flex;
+	gap: 2rem;
+	flex-wrap: wrap;
+	align-items: flex-start;
+}
+.ddv-vedligehold-tab-image {
+	flex: 1 1 280px;
+	border-radius: var(--ddv-radius-card);
+	overflow: hidden;
+}
+.ddv-vedligehold-tab-image img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.ddv-vedligehold-tab-body {
+	flex: 2 1 420px;
+	min-width: 0;
+}
+.ddv-vedligehold-tab-body h3 {
+	margin-top: 0;
+}
+.ddv-vedligehold-tab-body h4 {
+	margin-top: 1.5rem;
+	margin-bottom: 0.5rem;
+}
+.ddv-vedligehold-tab-figure {
+	margin: 1rem 0;
+}
+.ddv-vedligehold-tab-figure img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 8px;
+}
+.ddv-vedligehold-tab-figure figcaption {
+	font-size: 0.8rem;
+	opacity: 0.65;
+	margin-top: 0.4rem;
+}
+.ddv-vedligehold-tab-cta {
+	display: inline-block;
+	margin-top: 0.5rem;
+	font-weight: 700;
+	color: #3f5e5a;
+}
+@media (max-width: 782px) {
+	.ddv-vedligehold-tab-labels label {
+		width: 32px;
+		height: 32px;
+		font-size: 13px;
 	}
 }

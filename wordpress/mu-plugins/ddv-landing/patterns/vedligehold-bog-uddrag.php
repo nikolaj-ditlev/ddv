@@ -1,333 +1,227 @@
 <?php
 /**
- * Vedligehold (bogen) – "Læs uddrag af bogen": kapitellisten er lavet om til
- * en accordion (WordPress' indbyggede "Detaljer"-blok, samme ".ddv-faq"-
- * styling som bruges andre steder på sitet - ingen ny JS nødvendig). Hvert
- * kapitel kan foldes ud og viser et kort uddrag + et link til hele artiklen
- * på optimering.nu.
+ * Vedligehold (bogen) - "Laes uddrag af bogen": alle 18 kapitler som faner
+ * (nummererede cirkler, rene CSS-faner via radio/label - ingen JS). Hvert
+ * kapitel viser det rigtige foto + den fulde tekst, hentet direkte fra
+ * optimering.nu (som lukker ned), inkl. evt. diagrammer og citat-afsnit.
  *
- * VIGTIGT - skal rettes af jer: jeg har kun den rigtige tekst til Kapitel 1
- * og 2 (fra jeres skærmbilleder). De øvrige 16 har en kort pladsholdertekst,
- * og ALLE "Læs hele kapitlet"-knapper peger midlertidigt på
- * https://optimering.nu/viden/ (den generelle Viden-side), da jeg ikke
- * kender de enkelte artikel-URL'er. Ret teksten/linkene direkte i Site
- * Editor, eller send mig URL'erne så retter jeg dem her i koden.
+ * Billederne skal uploades til wp-content/uploads/2026/12/vedligehold-bog/
+ * paa jeres server - se GUIDE.md / den vedhaeftede billedpakke.
  *
- * Billedet (vedligehold-bog-preview.jpg) skal uploades til wp-content/uploads
- * af jer - se GUIDE.md. Hvid sektionsbaggrund og petrol-knap, så den matcher
- * det reviderede Figma-design (node 5171:842).
+ * Koeb-knappen peger paa det rigtige link:
+ * https://www.akademisk.dk/teknik-og-naturvidenskab/ledelse/produkt/vedligehold
  */
 return array(
 	'slug'       => 'vedligehold-bog-uddrag',
-	'title'      => __( 'Vedligehold (bogen) – Uddrag/kapitelliste', 'ddv-landing' ),
+	'title'      => __( 'Vedligehold (bogen) - Uddrag (18 kapitel-faner)', 'ddv-landing' ),
 	'categories' => array( 'ddv-landing' ),
 	'content'    => <<<'HTML'
 <!-- wp:group {"align":"wide","className":"ddv-section ddv-vedligehold-section","anchor":"uddrag"} -->
 <div class="wp-block-group alignwide ddv-section ddv-vedligehold-section" id="uddrag">
 
-<!-- wp:columns {"verticalAlignment":"center"} -->
-<div class="wp-block-columns are-vertically-aligned-center">
-
-<!-- wp:column {"className":"ddv-vedligehold-preview-col"} -->
-<div class="wp-block-column ddv-vedligehold-preview-col"></div>
-<!-- /wp:column -->
-
-<!-- wp:column {"verticalAlignment":"center"} -->
-<div class="wp-block-column is-vertically-aligned-center">
-
 <!-- wp:heading {"level":2} -->
 <h2 class="wp-block-heading">Læs uddrag af bogen</h2>
 <!-- /wp:heading -->
 
-<!-- wp:group {"className":"ddv-faq"} -->
-<div class="wp-block-group ddv-faq">
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Kapitel 1: Indledning</summary>
-<!-- wp:paragraph -->
-<p>Vedligehold er det danske standardværk for strategisk vedligehold af produktions- og procesanlæg – på tværs af brancher og industrier. Vedligehold kan anvendes alle steder, hvor der er anlæg – assets – som skal omfattes af en overordnet plan for vedligeholdelsesindsatsen og tilhørende investeringer.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline ddv-btn-outline-petrol"} -->
-<div class="wp-block-button is-style-outline ddv-btn-outline-petrol"><a class="wp-block-button__link wp-element-button" href="https://optimering.nu/viden/">Læs hele kapitlet</a></div>
-<!-- /wp:button -->
+<!-- wp:html -->
+<div class="ddv-vedligehold-tabs">
+<input type="radio" name="kapitel-tabs" id="tab1" checked><input type="radio" name="kapitel-tabs" id="tab2"><input type="radio" name="kapitel-tabs" id="tab3"><input type="radio" name="kapitel-tabs" id="tab4"><input type="radio" name="kapitel-tabs" id="tab5"><input type="radio" name="kapitel-tabs" id="tab6"><input type="radio" name="kapitel-tabs" id="tab7"><input type="radio" name="kapitel-tabs" id="tab8"><input type="radio" name="kapitel-tabs" id="tab9"><input type="radio" name="kapitel-tabs" id="tab10"><input type="radio" name="kapitel-tabs" id="tab11"><input type="radio" name="kapitel-tabs" id="tab12"><input type="radio" name="kapitel-tabs" id="tab13"><input type="radio" name="kapitel-tabs" id="tab14"><input type="radio" name="kapitel-tabs" id="tab15"><input type="radio" name="kapitel-tabs" id="tab16"><input type="radio" name="kapitel-tabs" id="tab17"><input type="radio" name="kapitel-tabs" id="tab18">
+<div class="ddv-vedligehold-tab-labels">
+<label for="tab1" title="KAPITEL 1: Indledning">1</label><label for="tab2" title="KAPITEL 2: Asset Management – ledelse af aktiver">2</label><label for="tab3" title="KAPITEL 3: Total Produktiv Vedligehold – TPM">3</label><label for="tab4" title="KAPITEL 4: Vedligeholdsaftaler">4</label><label for="tab5" title="KAPITEL 5: Mennesket og vedligehold">5</label><label for="tab6" title="KAPITEL 6: Industri 4.0">6</label><label for="tab7" title="KAPITEL 7: IT-vedligeholdssystemer">7</label><label for="tab8" title="KAPITEL 8: Vedligeholdsøkonomi">8</label><label for="tab9" title="KAPITEL 9: Teknikker til tilstandskontrol">9</label><label for="tab10" title="KAPITEL 10: Reservedelstyring">10</label><label for="tab11" title="KAPITEL 11: Grundårsagsanalyser">11</label><label for="tab12" title="KAPITEL 12: Vedligeholdsplanlægning">12</label><label for="tab13" title="KAPITEL 13: Reliability Centered Maintenance, RCM">13</label><label for="tab14" title="KAPITEL 14: Organisation">14</label><label for="tab15" title="KAPITEL 15: Vedligeholdsstrategi">15</label><label for="tab16" title="KAPITEL 16: Måling og KPI’er som ledelsesværktøj">16</label><label for="tab17" title="KAPITEL 17: Risikoledelse">17</label><label for="tab18" title="KAPITEL 18: Grundlæggende Vedligehold">18</label>
 </div>
-<!-- /wp:buttons -->
-</details>
-<!-- /wp:details -->
+<div class="ddv-vedligehold-tab-panels">
+<div class="panel" id="panel1">
+<div class="ddv-vedligehold-tab-chapter">
+<div class="ddv-vedligehold-tab-image"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/COLOURBOX1580784.jpg" alt="" loading="lazy"/></div>
+<div class="ddv-vedligehold-tab-body">
+<h3>KAPITEL 1: Indledning</h3>
+<p>Vedligehold kan således anvendes i forbindelse med konkrete opgaver i virksomheder, men også som lærebog på blandt andet maskinmesteruddannelsen og på diplomuddannelsen i vedligehold. Vedligehold er ikke nødvendigvis en bog, der skal læses fra start til slut, men er udformet som et opslagsværk, man kan konsultere efter behov og den konkrete opgave.</p><p>Vedligehold har en klar ledelsesvinkel på vedligeholdsopgaver og optimering af disse. Bogen bevæger sig på et overordnet niveau, hvor vedligehold planlægges, og hvor der lægges strategier og skal foretages investeringer.</p><p>Bogen kan bruges af den vedligeholdsansvarlige leder, som skal lægge en ny vedligeholdsstrategi eller fremlægge et vedligeholdsbudget for sin ledelse. For mange virksomheder er vedligehold stadig primært en udgift, man prøver at holde nede, fordi man ikke har blik for de fordele og gevinster, man kan opnå ved at investere i de rigtige optimeringsløsninger.</p><p>Her kan man i Vedligehold finde argumenterne for, hvorfor investeringer i optimering af vedligehold kan være en rigtig god business case, som samtidig bidrager til virksomhedens overordende mål og strategi.</p><h4>Vedligeholdsledelse og Industri 4.0</h4><p>Vedligeholdsledelse er i dag en mere kompleks opgave en nogensinde. Virksomheder konkurrerer på et stadig mere udfordrende og globaliseret marked. Samtidig øges den tekniske kompleksitet – med en stigende grad af automatisering. Hertil kommer øgede krav til anlægstilgængelighed.</p><p>I tiden op til 2. verdenskrig, hvor udstyret var simpelt, og industrien ikke var automatiseret i særlig grad, var reparationer enkle, og der var ikke behov for systematisk vedligehold udover rengøring og smøring.</p><p>Frem mod 1950’erne steg efterspørgslen efter forbrugsgoder markant, og det lagde et pres på industrien. Mekaniseringen blev mere kompleks, idet flere typer maskiner blev indført.</p><p>Det ledte frem til tankerne om at kunne forebygge nedbrud, og dermed blev planlagt vedligehold introduceret. Omkostningerne til vedligeholdet steg markant i den periode, hvilket medførte en vækst i planlægning og kontrolsystemer, som skulle bringe vedligeholdet under kontrol.</p><p>Udviklingen af måleudstyr og sensorer har nu givet redskaber til at kunne forudsige, hvornår der er behov for at tage hånd om produktionsudstyret, og man taler i dag om prædiktivt vedligehold – eller predictive maintenance.</p><p>I forlængelse af denne udvikling er der tilføjet et nyt tema om Industri 4.0, som er blevet endnu mere aktuelt, siden den seneste udgave af Vedligehold fra 2015.</p>
 
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Kapitel 2: Asset Management – ledelse af aktiver</summary>
-<!-- wp:paragraph -->
-<p>Store som små virksomheder i alle typer brancher har brug for at kunne håndtere deres aktiver, uanset om de er fysiske, økonomiske, menneskelige, informations- eller immaterielle (image, moral, intellektuel ejendom, goodwill osv.), og det gælder for den offentlige såvel som den private sektor.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline ddv-btn-outline-petrol"} -->
-<div class="wp-block-button is-style-outline ddv-btn-outline-petrol"><a class="wp-block-button__link wp-element-button" href="https://optimering.nu/viden/">Læs hele kapitlet</a></div>
-<!-- /wp:button -->
+<a class="ddv-vedligehold-tab-cta" href="https://www.akademisk.dk/teknik-og-naturvidenskab/ledelse/produkt/vedligehold">Få fuld adgang til bogen her →</a>
 </div>
-<!-- /wp:buttons -->
-</details>
-<!-- /wp:details -->
+</div>
+</div><div class="panel" id="panel2">
+<div class="ddv-vedligehold-tab-chapter">
+<div class="ddv-vedligehold-tab-image"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/kap2.jpg" alt="" loading="lazy"/></div>
+<div class="ddv-vedligehold-tab-body">
+<h3>KAPITEL 2: Asset Management – ledelse af aktiver</h3>
+<p>I 2014 udgives ISO 55000-serien, Asset Management, der har sit udspring fra PAS 55, udviklet i England af ”The Institute of Asset Management” (IAM). Standarden ses som et værktøj, når det gælder om at sikre styring, kontrol og maksimalt udbytte af de aktiver, som virksomhederne investerer i. ISO 55000-standarden bliver nu implementeret i forsyningsvirksomheder, transportvirksomheder, produktionsvirksomheder og procesvirksomheder på tværs af brancher over hele verden.</p><p>ISO 55000-ledelsesstandarden for styring af aktiver er oversat til dansk og udgives af Dansk Standard:</p><ul><li>DS/ISO 55000:2014: Asset Management – Overblik, principper og terminologi</li><li>DS/ISO 55001:2014: Asset Management – Ledelsessystem og krav</li><li>DS/ISO 55002:2014: Asset Management – Ledelsessystem – vejledning i anvendelse af ISO 55001.</li></ul><h4>Asset Management-definition og -helhedssyn</h4><p>En kort måde at definere Asset Management på er iht. til ovennævnte standarder følgende:</p><p>Systematiske og koordinerede aktiviteter og praksisser, gennem hvilken en organisation optimalt og bæredygtigt leder dets aktiver og aktivsystemer, deres tilknyttede ydelser, risici og omkostninger over hele deres livscyklus med det formål at opfylde dets organisations strategiske plan.</p><p>Fig. 2.1: Helhedssyn på Asset Management. Inspiration fra IAM’s ”Conceptual Asset Management ”.</p>
+<figure class="ddv-vedligehold-tab-figure"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/2.1.jpg" alt="Fig. 2.1: Helhedssyn på Asset Management. Inspiration fra IAM’s ”Concep-tual Asset Management Model" loading="lazy"/><figcaption>Fig. 2.1: Helhedssyn på Asset Management. Inspiration fra IAM’s ”Concep-tual Asset Management Model</figcaption></figure>
+<a class="ddv-vedligehold-tab-cta" href="https://www.akademisk.dk/teknik-og-naturvidenskab/ledelse/produkt/vedligehold">Få fuld adgang til bogen her →</a>
+</div>
+</div>
+</div><div class="panel" id="panel3">
+<div class="ddv-vedligehold-tab-chapter">
+<div class="ddv-vedligehold-tab-image"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/kap3.jpg" alt="" loading="lazy"/></div>
+<div class="ddv-vedligehold-tab-body">
+<h3>KAPITEL 3: Total Produktiv Vedligehold – TPM</h3>
+<p>Japanerne lærte bl.a. om forebyggende, planlagt vedligehold i USA (Planned Maintenance – PM), og da Japanerne er et grundigt og disciplineret folk, etablerede de i 1961 et institut med navnet Japan Institute of Plant Maintenance, forkortet til JIPM. Dette institut samordnede de mange gode ting, som gennem 1960’erne var udviklet i de største japanske virksomheder, og udviklede på det grundlag deres egen vedligeholds-filosofi, der i 1971 fik navnet Total Produktiv Vedligehold (oversat fra engelsk: Total Productive Maintenance, almindeligvis forkortet til TPM). En af de største japanske virksomheder, Toyota, har siden 1960’erne været trendsættende gennem deres produktionsfremmende systemer, som i dag i industrien går under navnet Toyota Production System, kendt under forkortelsen TPS.</p><h4>TPM’s hovedmål</h4><p>TPM bygger på følgende logik:</p><p>Det er kun, når en maskine producerer et fejlfrit emne eller en fejlfri service, at virksomheden er i stand til at tjene penge.</p><p>Når dette hovedmål er opnået, vil man have forbedret anlæggenes tilgængelighed, formindsket omkostningerne og forøget produktiviteten. Hermed sikres de bedste forudsætninger for et optimalt flow og dermed LEAN. Eksempler fra virksomheder verden over, der bygger deres produktions- og vedligeholdelseskoncept på TPM, viser: • at antallet af havarier kan formindskes markant • at tilgængeligheden kan forøges med mere end 25 % • at produk¬tionsfejl kan formindskes med 90 % • at produktivite¬ten kan øges med 40-50 %.</p><p>Tallene er fra virksomheder, som endda før indførelse af TPM var veldrevne i såvel produktionsafdelinger som vedligeholdsafdelinger.</p><p>Fig. 3.1: TPM-templet med de ni hovedaktiviteter. Kilde: Japan Institute of Plant Maintenance (JIPM) og Michael Vaag.</p>
+<figure class="ddv-vedligehold-tab-figure"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/3.1.jpg" alt="" loading="lazy"/></figure>
+<a class="ddv-vedligehold-tab-cta" href="https://www.akademisk.dk/teknik-og-naturvidenskab/ledelse/produkt/vedligehold">Få fuld adgang til bogen her →</a>
+</div>
+</div>
+</div><div class="panel" id="panel4">
+<div class="ddv-vedligehold-tab-chapter">
+<div class="ddv-vedligehold-tab-image"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/kap4.jpg" alt="" loading="lazy"/></div>
+<div class="ddv-vedligehold-tab-body">
+<h3>KAPITEL 4: Vedligeholdsaftaler</h3>
+<p>Mange servicevirksomheder har standardkontrakter, som dog skal betragtes som et oplæg, og derfor bør tilpasses til den specifikke serviceopgave. Brugen af serviceaftaler er især kendt inden for tekniske støttefunktioner som:</p><ul><li>Trykluftsanlæg</li><li>Køleanlæg</li><li>Kedelanlæg</li><li>Ventilationsanlæg</li><li>Vandbehandlingsanlæg</li><li>Kraner</li><li>Kørende materiel</li><li>Elinstallationer</li><li>Veje- og målesystemer</li><li>Bygninger og bygningsinstallationer</li><li>Lovpligtige eftersyn.</li></ul><h4>Outsourcing</h4><p>At outsource en funktion i virksomheden sker ofte med baggrund i politikken om at holde fast i core business, altså udlicitere det, der ikke har med kerneaktiviteterne at gøre. Der er også argumenter for at beholde alle aktiviteter in-house. En beslutning, der afhænger af flere ting.</p><p>Der er ingen tvivl om, at inden for visse virksomhedstyper er det mest rentabelt at flytte næsten al vedligeholdsarbejde ud i byen. Det vil være gældende for mange servicevirksomheder, som fx banker og forsikringsselskaber, idet deres kerneydelse ikke er inden for det tekniske felt. Men for andre typer virksomheder, som fx procesindustrier med meget store maskinparker, der skal køre kontinuert stort set alle årets timer, kan det være en kostbar øvelse at outsource vedligeholdet. Men selv i ovenstående eksempler vil man ofte kunne argumentere for at udføre vedligeholdsarbejdet som en blanding af internt og eksternt arbejde.</p><p>I mange offentlige virksomheder kan der være fastsat politiske krav for, hvor mange procent af vedligeholdsbudgettet, der skal anvendes til outsourcing. I de tilfælde må man forholde sig til fordele og ulemper, og ud fra en kritisk analyse, udvælge de enheder/opgaver, der bedst lader sig outsource. Med afsæt i erfaringer fra det praktiske arbejde, netværk samt gruppearbejder i forbindelse med kursusaktiviteter finder en begrundet oversigt over fordele og ulemper ved at outsource vedligeholdsarbejdet. Der findes ikke en fordelingsnøgle, der er anvendelig for alle virksomheder i Danmark, idet driftsforholdene er for forskellige. Dog er der ingen tvivl om, at de, der kender det tekniske anlæg ud og ind, også er dem, der er bedst til at finde den rette fordeling.</p>
 
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Kapitel 3: Total Produktiv Vedligehold – TPM</summary>
-<!-- wp:paragraph -->
-<p>Uddrag af dette kapitel tilføjes snarest.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline ddv-btn-outline-petrol"} -->
-<div class="wp-block-button is-style-outline ddv-btn-outline-petrol"><a class="wp-block-button__link wp-element-button" href="https://optimering.nu/viden/">Læs hele kapitlet</a></div>
-<!-- /wp:button -->
+<a class="ddv-vedligehold-tab-cta" href="https://www.akademisk.dk/teknik-og-naturvidenskab/ledelse/produkt/vedligehold">Få fuld adgang til bogen her →</a>
 </div>
-<!-- /wp:buttons -->
-</details>
-<!-- /wp:details -->
+</div>
+</div><div class="panel" id="panel5">
+<div class="ddv-vedligehold-tab-chapter">
+<div class="ddv-vedligehold-tab-image"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/kap5.jpg" alt="" loading="lazy"/></div>
+<div class="ddv-vedligehold-tab-body">
+<h3>KAPITEL 5: Mennesket og vedligehold</h3>
+<p>Ledelsen i en virksomhed agerer iht. KPI’er, som oftest er fastsat på baggrund af QCDEHS (Quality, Cost, Delivery, Environment, Health and Safety). Disse KPI’er udarbejdes på forretningsniveau og er virksomhedens pejlemærker for en given periode.</p><p>Hvis lederen prøver at trække KPI’erne ned på gulvet, sker det ofte, at de modtages forkert eller ganske simpelt misforstås. Her bør man arbejde med PI’er. Man skal sammen med medarbejderne fastsætte individuelle mål og gruppemål, der støtter op om KPI’erne, og de mål kaldes PI’er.</p><p>Et eksempel kunne være økonomien i en vedligeholdsafdeling: Hvordan følger man op på økonomien og samtidigt motiverer medarbejderne i vedligehold til at gøre et bedre stykke arbejde?</p><p>Et KPI på økonomi kunne være budgetoverholdelse eller et besparelsesmål på eksempelvis 5% pa. En besparelse på 5% vil ikke være motiverende for en vedligeholder, nærmere demotiverende.</p><p>Et motiverende PI, som støtter op omkring besparelsesmålet, kunne eksempelvis være MTBF (Mean Time Between Failure). Dette PI støtter indirekte virksomhedens økonomi, og samtidig går det ind og motiverer vedligeholderen til at gøre sit arbejde så godt og i så god kvalitet, at tiden mellem nedbrud bliver større.</p><p>Men det er ikke altid så enkelt at arbejde med mennesker og forstå mennesker, da alle skal håndteres forskelligt.</p><h4>Den menneskelige adfærd</h4><p>En af vanskelighederne ved opbygning af en effektiv vedligeholdsorganisation er, at skønt målene for de enkelte og virksomheden som nævnt kan være kompatible, så er det ikke sikkert, at behovene er det.</p><p>En del studier har haft til formål at fastslå de faktorer i de individuelle situationer, som bidrager til udvikling af en tilfreds og motiveret arbejdsstyrke. Vi ser her på de tre mest kendte psykologers teorier i forhold til ledelse og arbejdspsykologi nemlig Maslow, Herzberg og McGregor.</p><p>Fig. 5.3: Douglas McGregors teori X &amp; Y, opstillet i 1960érne.</p>
+<figure class="ddv-vedligehold-tab-figure"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/5.3.jpg" alt="" loading="lazy"/></figure>
+<a class="ddv-vedligehold-tab-cta" href="https://www.akademisk.dk/teknik-og-naturvidenskab/ledelse/produkt/vedligehold">Få fuld adgang til bogen her →</a>
+</div>
+</div>
+</div><div class="panel" id="panel6">
+<div class="ddv-vedligehold-tab-chapter">
+<div class="ddv-vedligehold-tab-image"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/kap6.jpg" alt="" loading="lazy"/></div>
+<div class="ddv-vedligehold-tab-body">
+<h3>KAPITEL 6: Industri 4.0</h3>
+<h4>Hvorfor taler vi om den fjerde industrielle revolution – Industri 4.0?</h4><p>Ordet revolution bruges, idet de fire ændringer har betydet store omvæltninger i hele det omkringliggende samfund, for virksomheder og for den enkelte medarbejder. Kompleksiteten er gradvist blevet øget, og ved hvert nyt trin i udviklingen er der opstået behov for nye kompetencer blandt medarbejdere og nye behov for nye uddannelser for at kunne udnytte den nye teknologi.</p><h4>Hovedområderne for Industri 4.0</h4><p>Når man studerer litteratur, der baserer sig på forskning eller litteratur fra konsulenthuse, opdager man hurtigt, at Industri 4.0 indeholder en bred vifte af forskellige teknologier, materialer, databehandling og opkobling mellem forskellige teknologier. Der er således ikke nogen entydig definition af Industri 4.0, men der optræder for det meste tre hovedområder:</p><ul><li>Materialer og fremstilling med smart teknologi</li><li>Opkobling med smarte teknologier</li><li>Big Data og databehandling.</li></ul><p>Fig. 6.1: Fra Industri 1.0 til Industri 4.0</p>
+<figure class="ddv-vedligehold-tab-figure"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/6.1.jpg" alt="" loading="lazy"/></figure>
+<a class="ddv-vedligehold-tab-cta" href="https://www.akademisk.dk/teknik-og-naturvidenskab/ledelse/produkt/vedligehold">Få fuld adgang til bogen her →</a>
+</div>
+</div>
+</div><div class="panel" id="panel7">
+<div class="ddv-vedligehold-tab-chapter">
+<div class="ddv-vedligehold-tab-image"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/kap7.jpg" alt="" loading="lazy"/></div>
+<div class="ddv-vedligehold-tab-body">
+<h3>KAPITEL 7: IT-vedligeholdssystemer</h3>
+<p>Den øgede kompleksitet ved produktionsprocesser, enhedssammensætninger, bygninger, leveringsbetingelser og certificeringssystemer har fremtvunget et behov for effektive værktøjer til vedligehold i form af IT-systemer, som på enkel vis kan betjenes fra stort set enhver arbejdsplads på virksomheden. Dette er netop målet bag de programmer, som går under fællesbetegnelsen CMMS. CMMS markedsføres også under andre betegnelser som ERP (Enterprise Resource Planning) samt EAM (Enterprise Asset Management). Man skal være opmærksom på, at stadig flere CMMS programmer er integreret i totale virksomhedssystemer, som eksempelvis SAP, der med et Plant Maintenance modul kaldes for SAP-PM.</p><h4>Ambitionsniveau ved valg af program</h4><p>Det er vigtigt, at sætte det rigtige ambitionsniveau, når man skal vælge et CMMS program. Derfor bør man på et tidligt tidspunkt i projektfasen omkring anskaffelse foretage en grundig behovsanalyse med en cost-benefit analyse, hvori bl.a. indgår investeringer, implementering, oplæring og driftsomkostninger.</p><p>Man bør også sætte realistiske krav til, hvor hurtig et program kan implementeres og komme til at fungere tilfredsstillende. Hurtig implementering afhænger bl.a. af afsatte ressourcer, oplæringstid, indtastning af grunddata, tilpasning af allerede eksisterende programmer, motivation og mulighederne for at anvende programmet.</p><p>Ved såvel implementering som efterfølgende brug, spiller de menneskelige faktorer en afgørende rolle, eftersom indføring og udvikling af nye vedligeholdsrutiner er en kontinuerlig forbedringsproces, som kræver engagement og motiverede medarbejdere. Er disse faktorer ikke tilstede, bliver det svært at gennemføre systematisk og effektivt vedligehold med tilfredsstillende resultater og endnu vanskeligere, at implementere et nyt CMMS program.</p><p>Fig. 7.2: Projektforløb ved anskaffelse af CMMS program</p>
+<figure class="ddv-vedligehold-tab-figure"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/7.2.jpg" alt="" loading="lazy"/></figure>
+<a class="ddv-vedligehold-tab-cta" href="https://www.akademisk.dk/teknik-og-naturvidenskab/ledelse/produkt/vedligehold">Få fuld adgang til bogen her →</a>
+</div>
+</div>
+</div><div class="panel" id="panel8">
+<div class="ddv-vedligehold-tab-chapter">
+<div class="ddv-vedligehold-tab-image"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/kap8.jpg" alt="" loading="lazy"/></div>
+<div class="ddv-vedligehold-tab-body">
+<h3>KAPITEL 8: Vedligeholdsøkonomi</h3>
+<p>Når man møder sparekrav på vedligeholdsomkostninger, skal det ske ud fra en velbegrundet prioritering med baggrund i risikovurdering og planlægning, der igen ligger til grund for den tilgængelighed eller OEE for produktionsapparatet, man har besluttet at ”investere i”. Vedligeholdsomkostninger skal betragtes som en nødvendig omkostning, der opretholder enhedens funktion gennem hele dens planlagte levetid.</p><p>Der kan være perioder i en virksomhed, hvor produktionen er reduceret, fx ved nedgang i salget. Derved har produktionsapparatet overkapacitet. Her har vedligeholdsafdelingen en vigtig rolle med at prioritere og tilpasse vedligeholdsbudgettet til en ny aftalt OEE, som afspejler produktionsbehov i forhold til vedligeholdseffektivitet.</p><h4>Definitioner og begreber</h4><p>For at sikre den bedste kommunikation om økonomi i virksomheden er det vigtigt, at definitioner og begreber er harmoniseret således, at vedligeholdspersonalet forstår økonomitermer, og at økonomipersonalet og ledelsen forstår vedligeholdstermer.</p><p>Vedligeholdsomkostninger kaldes ofte OPEX (Operating Expense) og dækker over udgifter til vedligehold og reparation. I samme kategori findes også udgifter til drift og energi.</p><p>CAPEX er, i modsætning til OPEX, investeringsomkostninger, der afskrives. Under kategorien er:</p><ul><li>Nyinvesteringer</li><li>Modifikationer</li></ul><p>Fig. 8.4: Fremadrettet udvikling af budget og regnskab efter Demings cirkel. Kilde: William Edwards Deming, PDCA-cirklen.</p>
+<figure class="ddv-vedligehold-tab-figure"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/8.4.jpg" alt="" loading="lazy"/></figure>
+<a class="ddv-vedligehold-tab-cta" href="https://www.akademisk.dk/teknik-og-naturvidenskab/ledelse/produkt/vedligehold">Få fuld adgang til bogen her →</a>
+</div>
+</div>
+</div><div class="panel" id="panel9">
+<div class="ddv-vedligehold-tab-chapter">
+<div class="ddv-vedligehold-tab-image"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/kap9.jpg" alt="" loading="lazy"/></div>
+<div class="ddv-vedligehold-tab-body">
+<h3>KAPITEL 9: Teknikker til tilstandskontrol</h3>
+<p>Oplysninger eller måledata fra såvel de menneskelige sanser som tilstandskontrolteknikker kan i en vedligeholdsfunktion bruges til at forudsige noget om, hvor meget en potentiel fejl er fremskredet, og med den baggrund være en hjælp til at træffe de optimale beslutninger omkring vedligeholdet.</p><p>Teknikkerne benævnes ofte i vedligeholdssammenhænge som NDE teknikker (Non Destructive Evaluation). Man ser ofte de samme teknikker anvendt i produktionssammenhænge, og her er det almindeligt at benævne dem som NDT, som er en forkortelse fra Non Destructive Testing</p><h4>Definitioner og begreber</h4><p>For at simplificere dette emne, er de forskellige teknikker i det efterfølgende inddelt efter de symptomer, som de er konstrueret til at måle:</p><ul><li>Dynamiske effekter . Målinger detekterer potentielle fejl (særlig de som relateres til roterende enheder), som følger af, at der udlades store energimængder til omgivelserne, som fx vibrationer, pulseringer og lyd effekter</li><li>Partikel effekter . Målinger detekterer potentielle fejl, som følge af, at der udskilles partikler af forskellig størrelse og form til de omgivelser, hvori enhederne er i drift</li><li>Kemiske effekter . Målinger detekterer potentielle fejl, som efterlader sporbare mængder af kemiske stoffer i de omgivelser, hvori udstyret befinder sig</li><li>Fysiske effekter . Fejlkilder omfatter ændringer i de fysiske tilstande eller strukturer på enhederne, som kan detekteres direkte, og de tilhørende måleteknikker detekterer potentielle fejl som fx revner, brud, de synlige virkninger efter slid og geometriske ændringer</li><li>Temperatur effekter . Målinger ser efter potentielle fejl, som forårsager en stigning i temperaturen på selve enheden</li><li>Elektriske fejl . Målinger ser efter ændringer i modstand.</li></ul>
 
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Kapitel 4: Vedligeholdsaftaler</summary>
-<!-- wp:paragraph -->
-<p>Uddrag af dette kapitel tilføjes snarest.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline ddv-btn-outline-petrol"} -->
-<div class="wp-block-button is-style-outline ddv-btn-outline-petrol"><a class="wp-block-button__link wp-element-button" href="https://optimering.nu/viden/">Læs hele kapitlet</a></div>
-<!-- /wp:button -->
+<a class="ddv-vedligehold-tab-cta" href="https://www.akademisk.dk/teknik-og-naturvidenskab/ledelse/produkt/vedligehold">Få fuld adgang til bogen her →</a>
 </div>
-<!-- /wp:buttons -->
-</details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Kapitel 5: Mennesket og vedligehold</summary>
-<!-- wp:paragraph -->
-<p>Uddrag af dette kapitel tilføjes snarest.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline ddv-btn-outline-petrol"} -->
-<div class="wp-block-button is-style-outline ddv-btn-outline-petrol"><a class="wp-block-button__link wp-element-button" href="https://optimering.nu/viden/">Læs hele kapitlet</a></div>
-<!-- /wp:button -->
 </div>
-<!-- /wp:buttons -->
-</details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Kapitel 6: Industri 4.0</summary>
-<!-- wp:paragraph -->
-<p>Uddrag af dette kapitel tilføjes snarest.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline ddv-btn-outline-petrol"} -->
-<div class="wp-block-button is-style-outline ddv-btn-outline-petrol"><a class="wp-block-button__link wp-element-button" href="https://optimering.nu/viden/">Læs hele kapitlet</a></div>
-<!-- /wp:button -->
+</div><div class="panel" id="panel10">
+<div class="ddv-vedligehold-tab-chapter">
+<div class="ddv-vedligehold-tab-image"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/kap10.jpg" alt="" loading="lazy"/></div>
+<div class="ddv-vedligehold-tab-body">
+<h3>KAPITEL 10: Reservedelstyring</h3>
+<p>Overordnet set kan lagerføring af en reservedel retfærdiggøres ud fra følgende:</p><ul><li>Der er risiko for medarbejdernes sikkerhed forbundet med manglende reservedel</li><li>Der er miljømæssig risiko forbundet med manglende reservedel</li><li>En reservedel lagerføres, hvis tab ved et uplanlagt stop er større end omkostningerne ved lagerføring (finansiel betragtning).</li></ul><p>Man må aldrig gå på kompromis med punkt 1 og 2, hvorimod punkt 3 i stor grad er afhængig af virksomhedens evne til omkostningsbevidst at styre reservedelslageret.</p><p>Reservedelslageret kan betragtes som et middel til at nå det mest økonomiske tilgængelighedsniveau. Dette kan ske ved, at ventetiderne forkortes i de tilfælde, hvor der skal bruges reservedele. Desuden kan indsatsen mod at forbedre pålideligheden (ved færre fejl) eller vedligeholdsevnen (ved kortere repara­tionstider) være lige så gode eller måske endda bedre end en reservedelsbeholdning.</p><p>Fig. 10.2: Wilsons formel, Kilde: Wilson, R. H. “A Scientific Routine for Stock Control” Harvard Business Review, 13, 116-128 ( 1934 ).</p><h4>Klassificering af udstyr/reservedele</h4><p>Reservedele i sig selv skaber ikke en værdi – det er udstyret, den indgår i, som er vigtig. For at etablere et sundt reservedelslager er der derfor behov for at få udarbejdet en klassificering. Der findes forskellige metoder til denne klassificering:</p><ul><li>Udstyrsklassificering</li><li>ABC-analyse af reservedele.</li></ul>
+<figure class="ddv-vedligehold-tab-figure"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/10.2.jpg" alt="" loading="lazy"/></figure>
+<a class="ddv-vedligehold-tab-cta" href="https://www.akademisk.dk/teknik-og-naturvidenskab/ledelse/produkt/vedligehold">Få fuld adgang til bogen her →</a>
 </div>
-<!-- /wp:buttons -->
-</details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Kapitel 7: IT-vedligeholdssystemer</summary>
-<!-- wp:paragraph -->
-<p>Uddrag af dette kapitel tilføjes snarest.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline ddv-btn-outline-petrol"} -->
-<div class="wp-block-button is-style-outline ddv-btn-outline-petrol"><a class="wp-block-button__link wp-element-button" href="https://optimering.nu/viden/">Læs hele kapitlet</a></div>
-<!-- /wp:button -->
 </div>
-<!-- /wp:buttons -->
-</details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Kapitel 8: Vedligeholdsøkonomi</summary>
-<!-- wp:paragraph -->
-<p>Uddrag af dette kapitel tilføjes snarest.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline ddv-btn-outline-petrol"} -->
-<div class="wp-block-button is-style-outline ddv-btn-outline-petrol"><a class="wp-block-button__link wp-element-button" href="https://optimering.nu/viden/">Læs hele kapitlet</a></div>
-<!-- /wp:button -->
+</div><div class="panel" id="panel11">
+<div class="ddv-vedligehold-tab-chapter">
+<div class="ddv-vedligehold-tab-image"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/kap11.jpg" alt="" loading="lazy"/></div>
+<div class="ddv-vedligehold-tab-body">
+<h3>KAPITEL 11: Grundårsagsanalyser</h3>
+<p>Mange grundårsagsanalyser kan løses ved en simpel fremgangsmåde, men ofte er der tale om en større og mere tidskrævende indsats af flere personer for at komme frem til de rette grundårsager med tilhørende løsningsforslag. Det falder de fleste let at konkludere på et problem, finde en løsning og springe direkte til implementering. Men det ender tit ud i en ”halv løsning” og manglende opfølgning.</p><p>Der er derfor brug for at strukturere fremgangsmåden samt at anvende analyseværktøjer ved de forskellige trin i udredningsarbejdet. I det følgende beskrives metode og nogle værktøjer, som er gennemprøvet til mange forskellige opgaver.</p><p>Men først en kort omtale af elementer, der hænger sammen med løbende forbedringer:</p><ul><li>Skridtvise kontra springvise forbedringer</li><li>Demings PDCA-cirkel</li><li>Standarders betydning</li></ul><p>Fig. 11.2: PDCA-cirklen</p><h4>Problemløsningsmetode til grundårsagsanalyse</h4><p>Når man beskæftiger sig med problemløsning, er det en god idé at have en fast vejledning at køre efter. Dette gælder, uanset om det er problemer af teknisk eller administrativ karakter. Nedenstående sekstrins-metode kan bruges ved stort set alle de opgaver, man møder i praksis.</p><ul><li>Trin 1: Definer problemet</li><li>rin 2: Analysér og find grundårsagen</li><li>Trin 3: Udarbejd løsningsforslag</li><li>Trin 4: Planlæg og implementer</li><li>Trin 5: Mål og følg op</li><li>Trin 6: Vurder og standardiser</li></ul>
+<figure class="ddv-vedligehold-tab-figure"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/11.2.jpg" alt="" loading="lazy"/></figure>
+<a class="ddv-vedligehold-tab-cta" href="https://www.akademisk.dk/teknik-og-naturvidenskab/ledelse/produkt/vedligehold">Få fuld adgang til bogen her →</a>
 </div>
-<!-- /wp:buttons -->
-</details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Kapitel 9: Teknikker til tilstandskontrol</summary>
-<!-- wp:paragraph -->
-<p>Uddrag af dette kapitel tilføjes snarest.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline ddv-btn-outline-petrol"} -->
-<div class="wp-block-button is-style-outline ddv-btn-outline-petrol"><a class="wp-block-button__link wp-element-button" href="https://optimering.nu/viden/">Læs hele kapitlet</a></div>
-<!-- /wp:button -->
 </div>
-<!-- /wp:buttons -->
-</details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Kapitel 10: Reservedelstyring</summary>
-<!-- wp:paragraph -->
-<p>Uddrag af dette kapitel tilføjes snarest.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline ddv-btn-outline-petrol"} -->
-<div class="wp-block-button is-style-outline ddv-btn-outline-petrol"><a class="wp-block-button__link wp-element-button" href="https://optimering.nu/viden/">Læs hele kapitlet</a></div>
-<!-- /wp:button -->
+</div><div class="panel" id="panel12">
+<div class="ddv-vedligehold-tab-chapter">
+<div class="ddv-vedligehold-tab-image"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/kap12.jpg" alt="" loading="lazy"/></div>
+<div class="ddv-vedligehold-tab-body">
+<h3>KAPITEL 12: Vedligeholdsplanlægning</h3>
+<p>I planlægningsprocessen skal man beslutte, hvilke vedligeholdstyper de enkelte enheder skal vedligeholdes efter. Det kan være forebyggende, forudbestemt, tilstandsbaseret, forudsigeligt eller afhjælpende vedligehold. Endvidere ses på bestemmelse af tidsfrekvens, reservedelsbehov, organisatoriske ressourcer samt hjælpeværktøjer. Beslutningerne skal tages på baggrund af virksomhedens gældende vedligeholdsstrategi.</p><p>Virksomhedens vedligeholdsstrategi er ledelsens værktøj til at nå vedligeholdsmålene , der er defineret iht. standard:</p><p>DS/EN 13306: Mål, som er rettet mod og accepteret for vedligeholdets aktiviteter. Disse mål kan fx omfatte tilgængelighed, omkostningsbesparelser, produktkvalitet, bevarelse af miljø, sikkerhed, brugbar levetid og bevarelse af aktivers værdi.</p><h4>Vedligeholdsplan for aktiver og enheder</h4><p>En vedligeholdsplan for aktiver og enheder er en operationel proces til gennemgang og analyse af enheder/aktiver og anlæg. Vedligeholdsplanen er defineret iht. standard:</p><p>DS/EN 13306: Struktureret og dokumenteret samling opgaver, som omfatter de aktiviteter, procedurer og ressourcer samt det tidsforløb, der kræves til at udføre vedligeholdet.</p><p>Man fastlægger, hvilke planlagte og programmerede vedligeholdsarbejder der bør udføres, og det synliggør ligeledes, hvilke potentielle problemer der kan være ved en uplanlagt og en reaktiv holdning. Det er vigtigt, at planlægningsprocessen kræver vedvarende deltagelse fra vedligeholdsafdelingernes side, og øvelsen bør udføres kontinuert for hvert område. På den måde er hver enkelt enheds behov for vedligehold velovervejet i forhold til konsekvenserne af fejl.</p><p>Den anvendte metode til brug ved udvikling af vedligeholdsaktiviteterne og vedligeholdsplanen for aktiver og enheder skal være på plads, før vedligeholdsledelsens strategi fuldendes.</p><p>Hvorfor egentlig det? Det skyldes, at de vigtigste politikker, som affødes af ledelsesstrategien, beskæftiger sig med organisation, motivation, læring og kontrol af ressourcer. Indtil man har klarhed over, hvor megen vedligeholdsaktivitet der er nødvendig, af hvem det er nødvendigt samt med hvilke reservedele og værktøjer mv., kan man ikke fastlægge den endelige organisation.</p><p>Det er ligeledes vigtigt, at den enkelte organisation forholder sig til det vedligeholdsudviklingstrin, som virksomheden befinder sig på. Til at vurdere dette kan man anvende ”vedligeholdstrekanten”, også kaldet SAMI-pyramiden.</p><p>Fig. 12.1 SAMI-pyramiden. Kilde: Inspireret af The Asset Healthcare Model af SAMI (Strategic Asset Management)</p><h4>Yderligere materiale</h4><p>DDV har udviklet et online værktøj, hvor brugeren kan få en hurtig og retvisende vurdering af virksomhedens vedligeholdsniveau.</p><p>Se mere her.</p>
+<figure class="ddv-vedligehold-tab-figure"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/12.1-ny-version-med-25-felter.jpg" alt="" loading="lazy"/></figure>
+<a class="ddv-vedligehold-tab-cta" href="https://www.akademisk.dk/teknik-og-naturvidenskab/ledelse/produkt/vedligehold">Få fuld adgang til bogen her →</a>
 </div>
-<!-- /wp:buttons -->
-</details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Kapitel 11: Grundårsagsanalyser</summary>
-<!-- wp:paragraph -->
-<p>Uddrag af dette kapitel tilføjes snarest.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline ddv-btn-outline-petrol"} -->
-<div class="wp-block-button is-style-outline ddv-btn-outline-petrol"><a class="wp-block-button__link wp-element-button" href="https://optimering.nu/viden/">Læs hele kapitlet</a></div>
-<!-- /wp:button -->
 </div>
-<!-- /wp:buttons -->
-</details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Kapitel 12: Vedligeholdsplanlægning</summary>
-<!-- wp:paragraph -->
-<p>Uddrag af dette kapitel tilføjes snarest.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline ddv-btn-outline-petrol"} -->
-<div class="wp-block-button is-style-outline ddv-btn-outline-petrol"><a class="wp-block-button__link wp-element-button" href="https://optimering.nu/viden/">Læs hele kapitlet</a></div>
-<!-- /wp:button -->
+</div><div class="panel" id="panel13">
+<div class="ddv-vedligehold-tab-chapter">
+<div class="ddv-vedligehold-tab-image"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/kap13.jpg" alt="" loading="lazy"/></div>
+<div class="ddv-vedligehold-tab-body">
+<h3>KAPITEL 13: Reliability Centered Maintenance, RCM</h3>
+<p>Det er en proces, som på en entydig og struktureret måde kan anvendes til at fastlægge den optimale vedligeholdsstrategi på den givne udrustning i det tilhørende driftsmiljø, set ud fra en konsekvensmæssig betragtning. Korrekt udført, vil metoden kunne anvendes som prioriteringsmodel i forbindelse med kortsigtet såvel som langsigtet vedligeholdsplanlægning, da man løbende kan identificere, og dermed opprioritere, det udstyr, hvor konsekvenserne ved et svigt er størst. Omvendt vil det også være muligt at nedprioritere indsatsen, og dermed udgifterne, på de anlæg, hvor konsekvenserne ved et svigt er marginale. RCM fastlægger det optimale niveau, således at man hverken ”overvedligeholder” eller ”undervedligeholder”, men derimod finder det rette niveau i forhold til det givne driftsmiljø.</p><p>Vejen for mange virksomheder er minimering af driftsmæssige risici, fastlæggelse af vedligeholdsbehovet, bestemmelse af, om vedligeholdsressourcerne er korrekt fordelt samt finde de potentielle muligheder for en forøget produktion ved forbedret vedligehold. Målene indeholder følgende:</p><ul><li>At bestemme den rette aktiv-strategi</li><li>At prioritere indsatserne</li><li>At forøge anlæggets pålidelighed og dermed tilgængelighed</li><li>At reducere indsatsene, hvor det ikke er nødvendigt</li><li>At reducere risici og konsekvenserne ved svigt</li><li>At lave kvalificeret dokumentation i forhold til myndigheder og andre interessenter.</li></ul><h4>Metodik og hovedelementerne i RCM</h4><p>Fig 13.1: Overordnet metodik</p><p>RCM-metoden understøttes ved besvarelse af syv hovedelementer, som skal afvikles i den angivne rækkefølge for at sikre bedst mulig løsning.</p><p>De syv elementer er følgende: 1. Hvad er enhedens funktion med tilhørende driftsdata i enhedens nuværende operative position? 2. Hvorledes kan enheden fejle i at udfylde sin funktion? 3. Hvad skyldes hver enkelt funktionsfejl? 4. Hvad sker der, når hver enkelt fejl opstår? 5. Hvad er konsekvensen af hver enkelt fejl? 6. Hvad kan der gøres for at undgå hver enkelt fejl? 7. Hvad bør der gøres, hvis fejlen ikke kan forebygges?</p><h4>Fejltyper og effektanalyser (FMEA)</h4><p>Som en hjælp til analysens fire første spørgsmål findes et skema, som benævnes FMEA (Failure Mode and Effect Analyze). Skemaet ses ofte udbygget med felter, der skal hjælpe ved fastlæggelse af konsekvensen eller kritikaliteten (Criticality), og skemaet kaldes i så fald for FMECA.</p><p>Fig. 13.3: Hovedet på et datablad til FME(C)A-analyse.</p>
+<figure class="ddv-vedligehold-tab-figure"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/13.1.jpg" alt="" loading="lazy"/></figure><figure class="ddv-vedligehold-tab-figure"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/13.3.jpg" alt="" loading="lazy"/></figure>
+<a class="ddv-vedligehold-tab-cta" href="https://www.akademisk.dk/teknik-og-naturvidenskab/ledelse/produkt/vedligehold">Få fuld adgang til bogen her →</a>
 </div>
-<!-- /wp:buttons -->
-</details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Kapitel 13: Reliability Centered Maintenance, RCM</summary>
-<!-- wp:paragraph -->
-<p>Uddrag af dette kapitel tilføjes snarest.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline ddv-btn-outline-petrol"} -->
-<div class="wp-block-button is-style-outline ddv-btn-outline-petrol"><a class="wp-block-button__link wp-element-button" href="https://optimering.nu/viden/">Læs hele kapitlet</a></div>
-<!-- /wp:button -->
 </div>
-<!-- /wp:buttons -->
-</details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Kapitel 14: Organisation</summary>
-<!-- wp:paragraph -->
-<p>Uddrag af dette kapitel tilføjes snarest.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline ddv-btn-outline-petrol"} -->
-<div class="wp-block-button is-style-outline ddv-btn-outline-petrol"><a class="wp-block-button__link wp-element-button" href="https://optimering.nu/viden/">Læs hele kapitlet</a></div>
-<!-- /wp:button -->
+</div><div class="panel" id="panel14">
+<div class="ddv-vedligehold-tab-chapter">
+<div class="ddv-vedligehold-tab-image"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/kap14.jpg" alt="" loading="lazy"/></div>
+<div class="ddv-vedligehold-tab-body">
+<h3>KAPITEL 14: Organisation</h3>
+<p>Den type opdeling kan også give virksomheden nogle udfordringer. De enkelte afdelinger kan let komme til at fremme holdninger og idéer, der er gode for den enkelte afdeling, men ikke behøver at være det for resten af virksomheden. Afdelingen skaber selvstændige værdier og mål, som ikke nødvendigvis understøtter virksomhedens overordnede mål.</p><p>Det er imidlertid ikke givet, at det går så galt. Der er rent faktisk mange ting, der taler for den traditionelle måde at organisere sig på.</p><p>Stigende krav til virksomhederne gør det imidlertid nødvendigt at analysere organisationsopbygningen på en mere åben måde, og at der træffes de valg, som er mest hensigtsmæssige i forhold til de værdier, strategier og mål, man har. Organisationerne bør tilpasses med det formål at tilskynde hele personalet til at arbejde mere effektivt inden for virksomhedens rammer og værdisæt. De individuelle mål skal støtte op om virksomhedens mål, og alle personalegrupper bør være i stand til at arbejde sammen om samme overordnede regelsæt.</p><p>Vedligeholdsorganisationen har en vigtig rolle i bestræbelserne på at gøre virksomheden mere konkurrencedygtig. Et af hovedmålene er at reducere antallet af stop og samtidig gøre de stop, der måtte indtræffe, så korte som muligt. Man kan derfor ikke adskille produktionens mål fra vedligeholdsmålene, da de nødvendigvis må hænge sammen og være en del af virksomhedens overordnede målsætninger.</p><p>Fig. 14.1: Traditionel opbygning af organisationen.</p><h4>Udviklingstrin for vedligeholdsorganisationer</h4><p>Ofte støder man på spørgsmålet, om man kan analysere vedligeholdsafdelingens evner til at agere i den virkelighed, man står overfor. Hvordan går det, og hvordan kan man blive bedre? Hvilke udfordringer/trusler står man overfor, og hvad kan man gøre ved det?</p><p>Benchmarking samt SWOT-analyse kan give nogle af svarene.</p><p>Fig. 14.10: SWOT-matrix.</p>
+<figure class="ddv-vedligehold-tab-figure"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/14.1.jpg" alt="" loading="lazy"/></figure><figure class="ddv-vedligehold-tab-figure"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/14.10.jpg" alt="" loading="lazy"/></figure>
+<a class="ddv-vedligehold-tab-cta" href="https://www.akademisk.dk/teknik-og-naturvidenskab/ledelse/produkt/vedligehold">Få fuld adgang til bogen her →</a>
 </div>
-<!-- /wp:buttons -->
-</details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Kapitel 15: Vedligeholdsstrategi</summary>
-<!-- wp:paragraph -->
-<p>Uddrag af dette kapitel tilføjes snarest.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline ddv-btn-outline-petrol"} -->
-<div class="wp-block-button is-style-outline ddv-btn-outline-petrol"><a class="wp-block-button__link wp-element-button" href="https://optimering.nu/viden/">Læs hele kapitlet</a></div>
-<!-- /wp:button -->
 </div>
-<!-- /wp:buttons -->
-</details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Kapitel 16: Måling og KPI'er som ledelsesværktøj</summary>
-<!-- wp:paragraph -->
-<p>Uddrag af dette kapitel tilføjes snarest.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline ddv-btn-outline-petrol"} -->
-<div class="wp-block-button is-style-outline ddv-btn-outline-petrol"><a class="wp-block-button__link wp-element-button" href="https://optimering.nu/viden/">Læs hele kapitlet</a></div>
-<!-- /wp:button -->
+</div><div class="panel" id="panel15">
+<div class="ddv-vedligehold-tab-chapter">
+<div class="ddv-vedligehold-tab-image"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/kap15.jpg" alt="" loading="lazy"/></div>
+<div class="ddv-vedligehold-tab-body">
+<h3>KAPITEL 15: Vedligeholdsstrategi</h3>
+<p>For at arbejde med en vedligeholdsstrategi må man starte med at se på, hvilke udfordringer man står over for, og hvilke mål man jagter.</p><p>Typiske eksempler på udfordringer omkring vedligehold:</p><ul><li>”Dem og os”-kulturen spænder ben for samarbejdet.</li><li>Mangel på fakta gør det svært at målrette indsatsen.</li><li>Manglende prioritering giver anledning til diskussion om fokus.</li><li>Mål og midler er ikke afstemt med den øvrige organisation.</li></ul><p>Her illustreret sammen med mulige midler til succes:</p><p>Fig. 15.1: Udfordringer og midler til succes</p><h4>Vision/Mission og politikker</h4><p>Mission og vision er dér, hvor virksomheden starter for at finder forklaringen på, hvorfor den overhovedet eksisterer. Til eksempel kunne missionen for en vedligeholdsafdeling være: Vedligehold skal bidrage til virksomhedens indtjening ved at sikre optimal tilgængelighed på udstyret. Eller som i nedenstående eksempel i figur 15.3: Vi sikrer omkostningseffektiv vedligeholdelse, sikkerhed og kvalitetsprodukter produceret til tiden. Dette gør os som supply chain til et endnu stærkere strategisk aktiv for vores kunder.</p><p>Eksempel på en fælles strategi for hele supply chain:</p><p>Fig 15.3: Eksempel på vedligeholdsstrategi</p>
+<figure class="ddv-vedligehold-tab-figure"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/15.1.jpg" alt="" loading="lazy"/></figure><figure class="ddv-vedligehold-tab-figure"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/15.3.jpg" alt="" loading="lazy"/></figure>
+<a class="ddv-vedligehold-tab-cta" href="https://www.akademisk.dk/teknik-og-naturvidenskab/ledelse/produkt/vedligehold">Få fuld adgang til bogen her →</a>
 </div>
-<!-- /wp:buttons -->
-</details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Kapitel 17: Risikoledelse</summary>
-<!-- wp:paragraph -->
-<p>Uddrag af dette kapitel tilføjes snarest.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline ddv-btn-outline-petrol"} -->
-<div class="wp-block-button is-style-outline ddv-btn-outline-petrol"><a class="wp-block-button__link wp-element-button" href="https://optimering.nu/viden/">Læs hele kapitlet</a></div>
-<!-- /wp:button -->
 </div>
-<!-- /wp:buttons -->
-</details>
-<!-- /wp:details -->
-
-<!-- wp:details -->
-<details class="wp-block-details"><summary>Kapitel 18: Grundlæggende vedligehold</summary>
-<!-- wp:paragraph -->
-<p>Uddrag af dette kapitel tilføjes snarest.</p>
-<!-- /wp:paragraph -->
-<!-- wp:buttons -->
-<div class="wp-block-buttons">
-<!-- wp:button {"className":"is-style-outline ddv-btn-outline-petrol"} -->
-<div class="wp-block-button is-style-outline ddv-btn-outline-petrol"><a class="wp-block-button__link wp-element-button" href="https://optimering.nu/viden/">Læs hele kapitlet</a></div>
-<!-- /wp:button -->
+</div><div class="panel" id="panel16">
+<div class="ddv-vedligehold-tab-chapter">
+<div class="ddv-vedligehold-tab-image"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/kap16.jpg" alt="" loading="lazy"/></div>
+<div class="ddv-vedligehold-tab-body">
+<h3>KAPITEL 16: Måling og KPI’er som ledelsesværktøj</h3>
+<h4>Benchmarking</h4><p>Den meget målrettede sammenligning, som benchmarking reelt er, bruges til at lære af andre, og dette gælder inden for stort set alle områder i virksomheden. Årsagen er helt klar: At opnå forbedringer.</p><p>Benchmarking er i dag et af de vigtigste værktøjer til løbende forbedringer.</p><p>Grundlæggende skal følgende fire hovedpunkter være opfyldt, før man taler om at benchmarke:</p><ul><li>Man skal kende sine egne styrker og svagheder.</li><li>Man skal kende sine konkurrenter og de bedste i branchen.</li><li>Man skal lære af de bedste.</li><li>Man skal søge efter at opnå førerskab.</li></ul><p>Benchmarking kan foregå på flere måder og niveauer:</p><ul><li>Intern benchmarking</li><li>Konkurrentbaseret benchmarking</li><li>Funktionel benchmarking</li><li>Genetisk Benchmarking</li></ul><h4>KPI’er for vedligehold</h4><p>Når man vil sammenligne eller måle en ydelsesparameter i sin organisation, har man brug for nogle indikatorer, som kan udtrykke noget om status for de forskellige ydelser. Sådanne indikatorer kaldes på dansk for nøgletal, men det engelske udtryk Key Performance Indicators forkortet til KPI’er bruges ofte i stedet. Man skal naturligvis sammenligne ting, som er sammenlignelige, og det kræver, at der er forholdstal samt en fastlagt definition på, hvad der skal regnes med til de forskellige størrelser.</p><h4>DS/EN 15341:2010 Vedligehold – KPI’er for vedligehold</h4><p>Den europæiske komite CEN/TS 319 har lavet en standard, der har til hensigt at beskrive en række indikatorer, som kan anvendes til:</p><ul><li>at måle status</li><li>at sammenligne (interne og eksterne benchmarking)</li><li>at diagnosticere (analyse af styrker og svagheder)</li><li>at identificere og definere mål, der skal nås</li><li>at planlægge forbedringer</li><li>kontinuerligt at måle ændringer over tid.</li></ul><p>Fig. 16.1: KPI’er for vedligehold. Kilde: Dansk Standard.</p>
+<figure class="ddv-vedligehold-tab-figure"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/16.1.jpg" alt="" loading="lazy"/></figure>
+<a class="ddv-vedligehold-tab-cta" href="https://www.akademisk.dk/teknik-og-naturvidenskab/ledelse/produkt/vedligehold">Få fuld adgang til bogen her →</a>
 </div>
-<!-- /wp:buttons -->
-</details>
-<!-- /wp:details -->
-
 </div>
-<!-- /wp:group -->
+</div><div class="panel" id="panel17">
+<div class="ddv-vedligehold-tab-chapter">
+<div class="ddv-vedligehold-tab-image"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/kap17.jpg" alt="" loading="lazy"/></div>
+<div class="ddv-vedligehold-tab-body">
+<h3>KAPITEL 17: Risikoledelse</h3>
+<p>Risikoledelsens formål er at foretage en risikoanalyse for en given proces, et givet område eller emne med potentielle risici, mulige konsekvenser og sandsynligheder for, at den enkelte risiko kan indtræffe, samt den påvirkning, den muligvis kan medføre.</p><p>Eksempler på en proces, et område eller emne:</p><ul><li>Arbejdsproces</li><li>Beslutningsproces</li><li>Kommunikationsproces</li><li>Designproces</li><li>Indkøbsproces</li><li>Ordreproces</li><li>Osv</li></ul><p>Safety first er et fremtrædende udsagn, som mange virksomheder anvender for at vise og fortælle omverdenen: ”Vores virksomhed har fokus på risikoledelse”.</p><p>Et af de mest anvendte målepunkter med fokus på arbejdsulykkerne hos den enkelte virksomhed/koncern er Lost Time Accident Freqvency (LTAF) eller Lost Time Incident Freqvency (LTIF).</p><p>LTAF/TRIF er et gennemsnit over en periode, normalt et år. En LTAF/TRIF på 3 kan betyde 9 arbejdsulykker ved 3.000.000 arbejdstimer eller 1 arbejdsulykke ved 333.333 arbejdstimer. For store koncerner med flere divisioner fortæller TRAF/TRIF det samlede antal arbejdsulykker i forhold til det samlede antal arbejdstimer for alle afdelinger.</p><h4>Risikoledelse og vedligehold</h4><p>Der sættes ofte lighedstegn mellem arbejdssikkerhed og arbejdsulykker, hvorfor benchmarking ofte sker i tallet fra TRAF/TRIF-beregningen. Med udgangspunkt i overstående påstand kan arbejdet med at knytte risikoledelse og vedligeholdsledelse sammen begynde.</p><p>Figur 17.1 viser hændelsesbaseret (reaktiv) og risikobaseret (proaktiv) sikkerhedsledelse. Ved hændelsesbaseret sikkerhedsstyring gribes der ind, efter en hændelse af en vis størrelse er indtruffet. Ved risikobaseret sikkerhedsstyring reageres der på observationer og nærved-hændelser for at gå ind og forebygge, før ulykken sker.</p><p>Fig. 17.1: Hændelsesbaseret versus risikobaseret sikkerhedsstyring .</p>
+<figure class="ddv-vedligehold-tab-figure"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/LTAF.jpg" alt="" loading="lazy"/></figure><figure class="ddv-vedligehold-tab-figure"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/17.1-b.jpg" alt="" loading="lazy"/></figure>
+<a class="ddv-vedligehold-tab-cta" href="https://www.akademisk.dk/teknik-og-naturvidenskab/ledelse/produkt/vedligehold">Få fuld adgang til bogen her →</a>
+</div>
+</div>
+</div><div class="panel" id="panel18">
+<div class="ddv-vedligehold-tab-chapter">
+<div class="ddv-vedligehold-tab-image"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/kap18.jpg" alt="" loading="lazy"/></div>
+<div class="ddv-vedligehold-tab-body">
+<h3>KAPITEL 18: Grundlæggende Vedligehold</h3>
+<p>Definitionerne i dette afsnit er i henhold til den Europæiske Vedligeholdsstandard EN13306, som også er oversat til dansk og er yderst vigtig for at sikre et fælles officielt vedligeholdssprog.</p><p>Vedligehold : Kombinationen af alle tekniske, administrative og ledelsesmæssige handlinger, som udføres i en enheds livscyklus med det formål at holde den i eller bringe den tilbage til en tilstand, hvori den kan udføre den krævede funktion.</p><h4>Tilgængelighed</h4><p>Den vigtigste opgave for vedligeholdet er at sikre tilgængelighed, der er defineret som:</p><p>Evne til at forblive i en sådan tilstand, at en krævet funktion kan udføres, når det kræves, under givne forhold, forudsat at de nødvendige eksterne ressourcer er til stede.</p><p>Da en enheds funktion ofte er at være tilgængelig for en produktion, vil det være en naturlig indfaldsvinkel at betragte vedligehold på.</p><p>På figur 18.1 vises en enheds ydeevne som funktion af tiden. Dette afsnit kommer også ind på, hvad der bestemmer, hvornår en vedligeholdsindsats er nødvendig. Der er i princippet to vedligholdstyper, nemlig forebyggende vedligehold og afhjælpende vedligehold, som den enkelte virksomhed kan vælge ud fra, hvor vedligeholdstypen på den enlelte enhed passer bedst til virksomhedens produktionskrav. Idéen med forebyggende vedligehold er at undgå produktionsstop, og i mange tilfælde kræver det planlagte produktionsstop, hvor man kan udføre de forebyggende aktiviteter, hvorimod afhjælpende vedligehold er genopretning, når fejlen er sket (havari), og dermed et uplanlagt produktionsstop.</p><p>Fig. 18.1: Enhedens ydeevne.</p>
+<figure class="ddv-vedligehold-tab-figure"><img src="https://ddv.org/wp-content/uploads/2026/12/vedligehold-bog/18.1.jpg" alt="" loading="lazy"/></figure>
+<a class="ddv-vedligehold-tab-cta" href="https://www.akademisk.dk/teknik-og-naturvidenskab/ledelse/produkt/vedligehold">Få fuld adgang til bogen her →</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- /wp:html -->
 
 <!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
 <div class="wp-block-buttons">
 <!-- wp:button {"backgroundColor":"ddv-dark-teal","textColor":"ddv-white","style":{"border":{"radius":"999px"}}} -->
-<div class="wp-block-button"><a class="wp-block-button__link has-ddv-white-color has-ddv-dark-teal-background-color has-text-color has-background wp-element-button" style="border-radius:999px" href="https://vedligehold.nu/">Køb bogen</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link has-ddv-white-color has-ddv-dark-teal-background-color has-text-color has-background wp-element-button" style="border-radius:999px" href="https://www.akademisk.dk/teknik-og-naturvidenskab/ledelse/produkt/vedligehold">Køb bogen</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
-
-</div>
-<!-- /wp:column -->
-
-</div>
-<!-- /wp:columns -->
 
 </div>
 <!-- /wp:group -->
