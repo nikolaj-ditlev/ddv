@@ -3,7 +3,7 @@
  * Fuld side: Benchmark - selve indholdet (ikke heroen) + det eksisterende
  * CTA-bånd til DDV Analysen, genbrugt uændret.
  */
-$sections = array( 'benchmark-content', 'cta-banner' );
+$sections = array( 'benchmark-content', 'benchmark-cta' );
 
 $content = array();
 foreach ( $sections as $slug ) {

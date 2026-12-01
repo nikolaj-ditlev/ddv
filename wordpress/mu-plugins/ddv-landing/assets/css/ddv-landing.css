@@ -1697,3 +1697,27 @@ body .ddv-pullquote blockquote p:last-of-type:not(:only-of-type) {
 		font-size: 13px;
 	}
 }
+
+/* --- Citat-boks (bruges bl.a. på Benchmark-siden) --- */
+.ddv-quote {
+	max-width: 760px;
+	margin: 0 auto;
+	text-align: center;
+	padding: 48px 32px;
+}
+.ddv-quote blockquote {
+	margin: 0 0 1.25rem;
+	padding: 0;
+	border: none;
+	font-family: var(--wp--preset--font-family--bai-jamjuree, "Bai Jamjuree", sans-serif);
+	font-weight: 700;
+	font-size: 1.4rem;
+	line-height: 1.4;
+}
+.ddv-quote cite {
+	display: block;
+	font-style: normal;
+	font-size: 0.95rem;
+	font-weight: 500;
+	opacity: 0.75;
+}
